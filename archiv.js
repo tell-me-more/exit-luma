@@ -1,10 +1,10 @@
 export const archive = [
   {
-    "folder": "probe",
+    "folder": "tutorial",
     "title": "Verbindungstest",
     "files": [
       {
-        "name": "probe.txt",
+        "name": "tutorial.txt",
         "url": "daten/01.bin",
         "bytes": 17,
         "text": "Verbindung steht\n"
@@ -12,7 +12,7 @@ export const archive = [
     ],
     "hints": [
       "Was meldet die Verbindung?",
-      "Lest die Datei mit cat probe.txt."
+      "Lest die Datei mit cat tutorial.txt."
     ]
   },
   {
@@ -27,8 +27,8 @@ export const archive = [
       {
         "name": "auftrag.txt",
         "url": "daten/02.bin",
-        "bytes": 342,
-        "text": "LEITSTELLE WEST    /    NELE VOGT    /    01    Der Anruf\n\nBen hat vorhin noch mal gefragt, wann der Alarm losging. Im Protokoll stehen\nzwei Warnungen. Ich brauche die Uhrzeit der ersten, auf die Sekunde genau.\n\nAntwortformat und freiwillige Notizen\nUhrzeit mit Sekunden. Wenn ihr mögt, haltet auch fest, wie lange danach das\nLicht ausging.\n"
+        "bytes": 211,
+        "text": "LEITSTELLE WEST    /    NELE VOGT    /    01    Der Anruf\n\nBen hat vorhin noch mal gefragt, wann der Alarm losging. Im Protokoll stehen\nzwei Warnungen. Ich brauche die Uhrzeit der ersten, auf die Sekunde genau.\n"
       }
     ],
     "hints": [
@@ -48,8 +48,8 @@ export const archive = [
       {
         "name": "auftrag.txt",
         "url": "daten/04.bin",
-        "bytes": 549,
-        "text": "LEITSTELLE WEST    /    NELE VOGT    /    02    Der Wagen an der Schranke\n\nDas ist der Wartungswagen. Seht ihr den Spanngurt hinten? Die Schranke macht\nbei jeder Ausfahrt ein Foto. Leider haben wir drei von den Dingern, und auf\ndem Ausdruck steht bloß „Zufahrt“.\n\nIch hab euch das Original rausgesucht. Ich brauche die Kamerakennung und die\nUhrzeit der Aufnahme. Das Archiv hat das Foto später noch mal gespeichert.\nSchaut mal, welche Zeit zur Wartung passt.\n\nAntwortformat und freiwillige Notizen\nKamerakennung und Aufnahmezeit mit Sekunden.\n"
+        "bytes": 465,
+        "text": "LEITSTELLE WEST    /    NELE VOGT    /    02    Der Wagen an der Schranke\n\nDas ist der Wartungswagen. Seht ihr den Spanngurt hinten? Die Schranke macht\nbei jeder Ausfahrt ein Foto. Leider haben wir drei von den Dingern, und auf\ndem Ausdruck steht bloß „Zufahrt“.\n\nIch hab euch das Original rausgesucht. Ich brauche die Kamerakennung und die\nUhrzeit der Aufnahme. Das Archiv hat das Foto später noch mal gespeichert.\nSchaut mal, welche Zeit zur Wartung passt.\n"
       }
     ],
     "hints": [
@@ -75,8 +75,8 @@ export const archive = [
       {
         "name": "auftrag.txt",
         "url": "daten/06.bin",
-        "bytes": 630,
-        "text": "LEITSTELLE WEST    /    NELE VOGT    /    03    Die Aufnahme, die sich nicht abspielen lässt\n\nGleich nach der Wartung ist auf dem alten Funkkanal was reingekommen. Ich\ndachte, die hätten das Gerät längst ausgebaut. Kennt ihr die mit dem kleinen\ngrünen Display? Darüber konnte man sogar Bilder schicken.\n\nWenn ich im Archiv auf Wiedergabe drücke, kommt „Unbekanntes Format“. Laut\nEmpfangsprotokoll ist da ein einziges Wort angekommen. Könnt ihr mir sagen,\nwas das für eine Datei ist und welches Wort drinsteht?\n\nAntwortformat und freiwillige Notizen\nDateityp und Wort. Fürs Logbuch eignen sich die ersten acht Bytes.\n"
+        "bytes": 523,
+        "text": "LEITSTELLE WEST    /    NELE VOGT    /    03    Die Aufnahme, die sich nicht abspielen lässt\n\nGleich nach der Wartung ist auf dem alten Funkkanal was reingekommen. Ich\ndachte, die hätten das Gerät längst ausgebaut. Kennt ihr die mit dem kleinen\ngrünen Display? Darüber konnte man sogar Bilder schicken.\n\nWenn ich im Archiv auf Wiedergabe drücke, kommt „Unbekanntes Format“. Laut\nEmpfangsprotokoll ist da ein einziges Wort angekommen. Könnt ihr mir sagen,\nwas das für eine Datei ist und welches Wort drinsteht?\n"
       }
     ],
     "hints": [
@@ -103,8 +103,8 @@ export const archive = [
       {
         "name": "auftrag.txt",
         "url": "daten/09.bin",
-        "bytes": 462,
-        "text": "LEITSTELLE WEST    /    NELE VOGT    /    04    Die Blechdose\n\nIch hab die Funkkarte gefunden. Der Kaffeefleck von damals ist immer noch\nda.\n\nLaut der Rückseite haben wir erst die Buchstaben verschoben und dann alles\nfür den Versand codiert. Die Zahl von vorhin gibt an, um wie viele Stellen.\nIch schick euch die Karte mit. Welches Wort haben die da gefunkt?\n\nAntwortformat und freiwillige Notizen\nKlartext. Ihr könnt euch auch das Zwischenergebnis notieren.\n"
+        "bytes": 361,
+        "text": "LEITSTELLE WEST    /    NELE VOGT    /    04    Die Blechdose\n\nIch hab die Funkkarte gefunden. Der Kaffeefleck von damals ist immer noch\nda.\n\nLaut der Rückseite haben wir erst die Buchstaben verschoben und dann alles\nfür den Versand codiert. Die Zahl von vorhin gibt an, um wie viele Stellen.\nIch schick euch die Karte mit. Welches Wort haben die da gefunkt?\n"
       }
     ],
     "hints": [
@@ -124,8 +124,8 @@ export const archive = [
       {
         "name": "auftrag.txt",
         "url": "daten/12.bin",
-        "bytes": 621,
-        "text": "LEITSTELLE WEST    /    NELE VOGT    /    05    Am anderen Ufer\n\nDas ist der Blick vom Brückenkopf um 08:17:03. Rechts oben seht ihr den\nweißen Punkt. Solange der leuchtet, liefert die Kamera ein Bild. Wenn ich\nhier am Bildschirm die Helligkeit hochdrehe, seh ich bloß meinen eigenen\nPulli.\n\nUnten am Bildrand blendet die Leitstelle den Namen des Gebäudes ein, das\ngerade Vorrang hat. Kriegt ihr den Namen lesbar? Ich brauch noch die Zahl\nder großen, hellen Fenster in der obersten Reihe. Ist da eins dabei, das\nanders aussieht?\n\nAntwortformat und freiwillige Notizen\nGebäude und Anzahl der großen hellen Fenster.\n"
+        "bytes": 534,
+        "text": "LEITSTELLE WEST    /    NELE VOGT    /    05    Am anderen Ufer\n\nDas ist der Blick vom Brückenkopf um 08:17:03. Rechts oben seht ihr den\nweißen Punkt. Solange der leuchtet, liefert die Kamera ein Bild. Wenn ich\nhier am Bildschirm die Helligkeit hochdrehe, seh ich bloß meinen eigenen\nPulli.\n\nUnten am Bildrand blendet die Leitstelle den Namen des Gebäudes ein, das\ngerade Vorrang hat. Kriegt ihr den Namen lesbar? Ich brauch noch die Zahl\nder großen, hellen Fenster in der obersten Reihe. Ist da eins dabei, das\nanders aussieht?\n"
       }
     ],
     "hints": [
@@ -145,8 +145,8 @@ export const archive = [
       {
         "name": "auftrag.txt",
         "url": "daten/14.bin",
-        "bytes": 689,
-        "text": "LEITSTELLE WEST    /    NELE VOGT    /    06    Was nach dem Abschalten blieb\n\nBen hat mir gerade einen Screenshot geschickt. In der Nachbarschaftsgruppe\nschreibt einer, LUMA hätte nach der Nachricht ihren Speicher gelöscht.\nDarunter fragen schon drei Leute, ob heute Abend die Laternen wieder\nangehen.\n\nDer Rechner am Ersatzplatz hat die letzten Daten von LUMA gesichert. Ich seh\nlauter Kästchen und Punkte, dazwischen einzelne Wörter. Offenbar liegen\nmehrere Vorgänge durcheinander. Welcher gehört zu dem Funkspruch und dem\nGebäude auf dem Foto? Ich brauch die ID und den letzten Status dieses\nVorgangs.\n\nAntwortformat und freiwillige Notizen\nID und letzter Status für diese ID.\n"
+        "bytes": 613,
+        "text": "LEITSTELLE WEST    /    NELE VOGT    /    06    Was nach dem Abschalten blieb\n\nBen hat mir gerade einen Screenshot geschickt. In der Nachbarschaftsgruppe\nschreibt einer, LUMA hätte nach der Nachricht ihren Speicher gelöscht.\nDarunter fragen schon drei Leute, ob heute Abend die Laternen wieder\nangehen.\n\nDer Rechner am Ersatzplatz hat die letzten Daten von LUMA gesichert. Ich seh\nlauter Kästchen und Punkte, dazwischen einzelne Wörter. Offenbar liegen\nmehrere Vorgänge durcheinander. Welcher gehört zu dem Funkspruch und dem\nGebäude auf dem Foto? Ich brauch die ID und den letzten Status dieses\nVorgangs.\n"
       }
     ],
     "hints": [
@@ -185,8 +185,8 @@ export const archive = [
       {
         "name": "auftrag.txt",
         "url": "daten/16.bin",
-        "bytes": 685,
-        "text": "LEITSTELLE WEST    /    NELE VOGT    /    07    Drei Profile, zwei Uhren\n\nIch hab die beiden Profile vom Wagen und ein drittes aus dem Reservegerät.\nAuf unserem Empfangsbeleg fehlt ausgerechnet der Dateiname. Die Prüfsumme\nist noch da.\n\nKönnt ihr nachweisen, welche Datei um 08:16:40 geladen wurde? Und rechnet\nmal nach, wann mit dieser Datei das Textfenster aufgehen müsste. Wenn die\nZeiten auseinanderliegen, haben wir was übersehen.\n\nAntwortformat und freiwillige Notizen\nDateiname und berechnete Uhrzeit. Fürs Logbuch eignen sich die Rechnung und\nder Vergleich der Prüfsummen. Wenn ihr mögt, schreibt für Ben drei bis vier\nSätze mit zwei Belegen und einer offenen Frage.\n"
+        "bytes": 441,
+        "text": "LEITSTELLE WEST    /    NELE VOGT    /    07    Drei Profile, zwei Uhren\n\nIch hab die beiden Profile vom Wagen und ein drittes aus dem Reservegerät.\nAuf unserem Empfangsbeleg fehlt ausgerechnet der Dateiname. Die Prüfsumme\nist noch da.\n\nKönnt ihr nachweisen, welche Datei um 08:16:40 geladen wurde? Und rechnet\nmal nach, wann mit dieser Datei das Textfenster aufgehen müsste. Wenn die\nZeiten auseinanderliegen, haben wir was übersehen.\n"
       }
     ],
     "hints": [
@@ -212,8 +212,8 @@ export const archive = [
       {
         "name": "auftrag.txt",
         "url": "daten/21.bin",
-        "bytes": 508,
-        "text": "LEITSTELLE WEST    /    NELE VOGT    /    08    Die Spur im Pfeifen\n\nHört sich an, als würde jemand mit einer Gabel über einen Teller fahren. Ihr\nkönnt die Lautsprecher ruhig auslassen.\n\nFrüher hatten wir für diese Töne ein kleines Gerät mit einem Bildschirm.\nWenn der Wagen sich angemeldet hat, konnte man darauf die Kennung ablesen.\nEin Buchstabe und eine Ziffer. Was schreib ich auf meinen Zettel?\n\nAntwortformat und freiwillige Notizen\nFunkkennung. Die braucht ihr später im Archiv noch einmal.\n"
+        "bytes": 409,
+        "text": "LEITSTELLE WEST    /    NELE VOGT    /    08    Die Spur im Pfeifen\n\nHört sich an, als würde jemand mit einer Gabel über einen Teller fahren. Ihr\nkönnt die Lautsprecher ruhig auslassen.\n\nFrüher hatten wir für diese Töne ein kleines Gerät mit einem Bildschirm.\nWenn der Wagen sich angemeldet hat, konnte man darauf die Kennung ablesen.\nEin Buchstabe und eine Ziffer. Was schreib ich auf meinen Zettel?\n"
       }
     ],
     "hints": [
@@ -245,8 +245,8 @@ export const archive = [
       {
         "name": "auftrag.txt",
         "url": "daten/24.bin",
-        "bytes": 541,
-        "text": "LEITSTELLE WEST    /    NELE VOGT    /    09    Die Rückseite der Quittung\n\nDie Wartung meint, sie hätte den Fehler schon heute früh auf der Quittung\nvermerkt. Bei mir geht bloß ein Bild von einem Schraubenschlüssel auf.\nAusgedruckt ist er ungefähr so groß wie mein Daumennagel.\n\nHeute waren zwei Einsätze. Die Nummer von unserem steht auf dem Deckblatt.\nKönnt ihr mir den Fehler und die Bandnummer vom passenden Beleg durchgeben?\n\nAntwortformat und freiwillige Notizen\nFehler und Bandnummer. Woran erkennt ihr den richtigen Beleg?\n"
+        "bytes": 440,
+        "text": "LEITSTELLE WEST    /    NELE VOGT    /    09    Die Rückseite der Quittung\n\nDie Wartung meint, sie hätte den Fehler schon heute früh auf der Quittung\nvermerkt. Bei mir geht bloß ein Bild von einem Schraubenschlüssel auf.\nAusgedruckt ist er ungefähr so groß wie mein Daumennagel.\n\nHeute waren zwei Einsätze. Die Nummer von unserem steht auf dem Deckblatt.\nKönnt ihr mir den Fehler und die Bandnummer vom passenden Beleg durchgeben?\n"
       }
     ],
     "hints": [
@@ -284,8 +284,8 @@ export const archive = [
       {
         "name": "auftrag.txt",
         "url": "daten/29.bin",
-        "bytes": 633,
-        "text": "LEITSTELLE WEST    /    NELE VOGT    /    10    Mit zwei Buchstaben unterschrieben\n\nHier stecken gleich 24 Bänder in einer Hülle. Wir hatten damals eine\nziemlich alberne Tradition. Nach jeder Übung hat die Kursleitung ihr Kürzel\nin dem kleinen Brückenbild auf der Hülle versteckt. Die nächste Gruppe\ndurfte dann suchen.\n\nInnen steht mit Bleistift „Eine Zeile pro Band. Jeder Funkplatz hat seine\nFarbe.“ Ich hab das Register und die Farbwerte mitgeschickt. Welche zwei\nBuchstaben gehören zu unserer Aufnahme?\n\nAntwortformat und freiwillige Notizen\nZwei Buchstaben. Ihr könnt die beiden Bitfolgen ins Logbuch übernehmen.\n"
+        "bytes": 520,
+        "text": "LEITSTELLE WEST    /    NELE VOGT    /    10    Mit zwei Buchstaben unterschrieben\n\nHier stecken gleich 24 Bänder in einer Hülle. Wir hatten damals eine\nziemlich alberne Tradition. Nach jeder Übung hat die Kursleitung ihr Kürzel\nin dem kleinen Brückenbild auf der Hülle versteckt. Die nächste Gruppe\ndurfte dann suchen.\n\nInnen steht mit Bleistift „Eine Zeile pro Band. Jeder Funkplatz hat seine\nFarbe.“ Ich hab das Register und die Farbwerte mitgeschickt. Welche zwei\nBuchstaben gehören zu unserer Aufnahme?\n"
       }
     ],
     "hints": [
@@ -384,7 +384,7 @@ export const scenes = {
   "ben": {
     "type": "radio",
     "text": "„Und noch eine Korrektur in eigener Sache. Wir haben vorhin berichtet, LUMA habe sich vor dem Ausfall an eine Mitarbeiterin gewandt. Die Nachricht erschien drei Sekunden danach. Wer den Satz geschrieben hat, wissen wir bisher nicht.“",
-    "label": "Ben · Radio Falkenbrück"
+    "label": "Ben - Radio Falkenbrück"
   },
   "mouse": {
     "type": "nele",
@@ -435,7 +435,7 @@ export const scenes = {
 export const prologue = [
   {
     "text": "Kurz nach Viertel nach acht hängt der Nebel so tief über der Brücke, dass Nele vom Fenster der Leitstelle aus gerade noch die dritte Laterne sieht. Unter der ersten steht ein Mann mit einem roten Schirm. Jeden Morgen zieht er dort die Leine seines Dackels kurz, und jeden Morgen schafft es der Hund, sich einmal um den Laternenpfahl zu wickeln.",
-    "label": "Falkenbrück · Donnerstag, 12. November 2026"
+    "label": "Falkenbrück - Donnerstag, 12. November 2026"
   },
   {
     "text": "Nele hat den Hörer zwischen Schulter und Ohr geklemmt. Ben vom Lokalradio will wissen, wann die Baustelle am Westufer endlich verschwindet. Er ist gleich auf Sendung.\n\n„Donnerstag“, sagt sie.\n\n„Nele, heute ist Donnerstag.“\n\nDa piept es hinter ihr."
@@ -445,7 +445,7 @@ export const prologue = [
     "blackout": true
   },
   {
-    "text": "Dann spiegelt sich im Fenster nur noch der helle Schriftzug über ihrem eigenen Kopf.\n\nLUMA · STADTWERKE FALKENBRÜCK\n\nEtwas fällt mit einem dumpfen Klack unter den Tisch.\n\n„Bist du noch dran?“, fragt Ben.\n\nAuf dem Bildschirm, auf dem sonst die Meldungen der Stadt-KI einlaufen, steht eine einzige Zeile."
+    "text": "Dann spiegelt sich im Fenster nur noch der helle Schriftzug über ihrem eigenen Kopf.\n\nLUMA - STADTWERKE FALKENBRÜCK\n\nEtwas fällt mit einem dumpfen Klack unter den Tisch.\n\n„Bist du noch dran?“, fragt Ben.\n\nAuf dem Bildschirm, auf dem sonst die Meldungen der Stadt-KI einlaufen, steht eine einzige Zeile."
   },
   {
     "text": "08:17:06    Nele, du hast die Küche mitgezählt.",
@@ -464,12 +464,12 @@ export const prologue = [
   },
   {
     "text": "„In weiten Teilen von Falkenbrück ist heute Morgen die Straßenbeleuchtung ausgefallen. Nach Angaben einer Mitarbeiterin der Leitstelle hat die städtische KI LUMA unmittelbar davor eine persönliche Nachricht an sie gerichtet. Ob LUMA gezielt in die Stromversorgung eingegriffen hat, ist noch unklar.“",
-    "label": "08:31 Uhr · Radio Falkenbrück, Sondermeldung",
+    "label": "08:31 Uhr - Radio Falkenbrück, Sondermeldung",
     "type": "radio"
   },
   {
     "text": "Die Laternen waren schon aus, als der Satz kam. Da bin ich mir ziemlich sicher. Ich hab Ben eben zurückgerufen. Er will das in der nächsten Sendung richtigstellen, wenn ich ihm sagen kann, was wann passiert ist.\n\nBei uns läuft inzwischen alles über den Ersatzplatz. Da kann ich euch die alten Aufzeichnungen raussuchen. Könnt ihr sie für mich durchgehen? Mir geht dieser blöde Satz nicht mehr aus dem Kopf.",
-    "label": "08:33 Uhr · Eingang im Stadtarchiv",
+    "label": "08:33 Uhr - Eingang im Stadtarchiv",
     "header": "Absender    Nele Vogt, Leitstelle West\nAn          Digitale Spurensicherung\nBetreff     Die Reihenfolge stimmt nicht\nAnlage      Sicherung der Frühschicht [schreibgeschützt]",
     "type": "nele"
   }

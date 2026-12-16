@@ -16,9 +16,9 @@ export const tasks = [
 ]
 
 export const tools = {
-  hexedit: ['HexEd.it · Bytes untersuchen', 'https://hexed.it/'],
-  cyberchef: ['CyberChef · Daten analysieren', 'https://gchq.github.io/CyberChef/'],
-  jimpl: ['Jimpl · EXIF-Daten lesen', 'https://jimpl.com/']
+  hexedit: ['HexEd.it - Bytes untersuchen', 'https://hexed.it/'],
+  cyberchef: ['CyberChef - Daten analysieren', 'https://gchq.github.io/CyberChef/'],
+  jimpl: ['Jimpl - EXIF-Daten lesen', 'https://jimpl.com/']
 }
 export const uploadWarning = 'Jimpl verlangt einen Upload. Ladet dort nur das fiktive Foto aus dem Fall hoch.'
 export const fields = ['Methode', 'Beobachtung', 'Schlussfolgerung oder offene Frage']
@@ -40,7 +40,7 @@ export const open = g => unlocked(g).filter(id => !g.solved.includes(id))
 export const complete = g => g.seen.includes('window')
 export const nextCommands = g => open(g).map(id => 'cd ' + archive[id].folder)
 export const stateLabel = (g, id) => g.solved.includes(id) ? 'gelöst' : 'offen'
-export const clue = (g, id) => 'Spur ' + number(id) + ' · ' + archive[id].title + ' · ' + stateLabel(g, id)
+export const clue = (g, id) => 'Spur ' + number(id) + ' - ' + archive[id].title + ' - ' + stateLabel(g, id)
 
 function timeline(g) {
   const events = []
@@ -101,17 +101,17 @@ export function validSave(save) {
 const shell = {
   pwd: ['pwd', 'Aktuellen Pfad zeigen'],
   ls: ['ls', 'Dateien und Ordner auflisten'],
-  cd: ['cd ORDNER', 'Ordner wechseln · cd .. oder cd ~ führt zur Wurzel'],
-  cat: ['cat DATEI', 'Text lesen · z. B. cat probe.txt'],
-  grep: ['grep WORT DATEI', 'Zeilen suchen · z. B. grep steht probe.txt'],
+  cd: ['cd ORDNER', 'Ordner wechseln - cd .. oder cd ~ führt zur Wurzel'],
+  cat: ['cat DATEI', 'Text lesen - z. B. cat tutorial.txt'],
+  grep: ['grep WORT DATEI', 'Zeilen suchen - z. B. grep steht tutorial.txt'],
   clear: ['clear', 'Sichtbaren Verlauf leeren'],
-  help: ['help [BEFEHL]', 'Hilfe anzeigen · z. B. help cat']
+  help: ['help [BEFEHL]', 'Hilfe anzeigen - z. B. help cat']
 }
 const common = {
-  get: ['get DATEI', 'Kopie herunterladen · z. B. get probe.txt'],
+  get: ['get DATEI', 'Kopie herunterladen - z. B. get tutorial.txt'],
   hint: ['hint 1 / hint 2', 'Denkanstoß oder Methode lesen'],
   tools: ['tools [NAME]', 'Werkzeuge auflisten oder im neuen Tab öffnen'],
-  log: ['log', 'Freiwillige Notizen bearbeiten'],
+  log: ['log', 'Logbuch öffnen'],
   export: ['export', 'Logbuch als Textdatei speichern'],
   bild: ['bild', 'Panorama ein- oder ausklappen'],
   effekte: ['effekte', 'Übergänge und Schreibeffekt umschalten']
@@ -157,7 +157,7 @@ function solve(g, answer) {
   const id = g.dir
   if (g.solved.includes(id)) return [info('Bereits gelöst')]
   const [,format, shape, correct] = tasks[id]
-  if (!shape.test(answer)) return [warn('Erwartetes Format · solve ' + format)]
+  if (!shape.test(answer)) return [warn('solve ' + format)]
   if (!correct.test(answer)) return [warn('Das passt noch nicht. Prüft die Belege noch einmal.')]
   g.solved.push(id)
   return advance(g)
@@ -167,7 +167,7 @@ function fileCommand(g, cmd, args) {
   const file = archive[g.dir].files.find(f => f.name === args.at(-1))
   if (!file) return [inaccessible]
   if (cmd === 'get') return [action('download', file)]
-  if (file.text === undefined) return [info('Bitte als Kopie untersuchen · get ' + file.name)]
+  if (file.text === undefined) return [info('Bitte als Kopie untersuchen - get ' + file.name)]
   if (cmd === 'cat') return [{type: file.name === 'auftrag.txt' ? 'auftrag' : 'data', text: file.text}]
   const hits = file.text.split('\n').filter(line => line.toLowerCase().includes(args[0]))
   return hits.length ? [{type:'data', text:hits.join('\n')}] : [info('Keine Treffer.')]
@@ -177,10 +177,9 @@ function status(g) {
   const now = archive[g.dir]
   return [
     {type:'data', text: unlocked(g).map(id => path(id).padEnd(15) + clue(g, id)).join('\n')},
-    info('Aktuell · ' + now.title + '\n' + tasks[g.dir][0] + '  ·  solve ' + tasks[g.dir][1]),
-    info('Mit prolog könnt ihr die Eröffnung nachlesen.'),
+    info('Aktuell - ' + now.title + '\n' + tasks[g.dir][0] + '  -  solve ' + tasks[g.dir][1]),
     ...g.seen.map(key => scenes[key]),
-    ...(complete(g) ? [info('Hauptfall gelöst · bericht    nachtrag    log    export')] : [])
+    ...(complete(g) ? [info('Hauptfall gelöst - bericht    nachtrag    log    export')] : [])
   ]
 }
 
@@ -190,20 +189,20 @@ export function run(g, input) {
   const arg = args.join(' ')
   const commands = available(g)
   if (!Object.hasOwn(commands, cmd)) return [unknown]
-  const usage = [warn('Eingabe · ' + commands[cmd][0])]
+  const usage = [warn('Eingabe - ' + commands[cmd][0])]
   if (['cat','get','cd','hint'].includes(cmd) && args.length !== 1 ||
       cmd === 'grep' && args.length !== 2 ||
       !['solve','grep','cat','get','cd','hint','help','tools'].includes(cmd) && args.length) return usage
   switch (cmd) {
     case 'help':
-      if (arg) return Object.hasOwn(commands, arg) ? [info(commands[arg].join(' · '))] : [unknown]
+      if (arg) return Object.hasOwn(commands, arg) ? [info(commands[arg].join(' - '))] : [unknown]
       return [{type:'data', text:'LINUX\n' + helpList(shell) + '\n\nSPIEL\n' +
         helpList({...common, ...(g.dir ? gameCommands : {}), ...(complete(g) ? finalCommands : {})})},
-        info('Tab ergänzt Namen · ↑ ↓ Verlauf · Bild ↑ ↓ scrollen · Esc zurück' +
-          (g.dir ? '' : '\nMit Esc verlasst ihr die Probe.'))]
+        info('Tab ergänzt Namen - ↑ ↓ Verlauf - Bild ↑ ↓ scrollen - Esc ' +
+          (g.dir ? 'zurück' : 'beendet das Tutorial'))]
     case 'pwd': return [info(path(g.dir))]
     case 'ls': {
-      const dirs = unlocked(g).slice(1).map(id => archive[id].folder + '/  ·  ' + stateLabel(g, id))
+      const dirs = unlocked(g).slice(1).map(id => archive[id].folder + '/  -  ' + stateLabel(g, id))
       const files = archive[g.dir].files.map(f => f.name).join('    ')
       return [{type:'data', text:[files, ...(g.dir === 1 ? dirs : [])].join('\n')}]
     }
@@ -224,7 +223,7 @@ export function run(g, input) {
       if (!arg) return [
         {type:'data', text:Object.entries(tools).map(([name,[label]]) => ('tools ' + name).padEnd(18) + label).join('\n')},
         warn(uploadWarning),
-        info('Lokal öffnen · GIMP für Bilder, Audacity für Ton, Windows-Explorer für Dateien und Eigenschaften, optional 7-Zip für Archive.')]
+        info('Lokal öffnen - GIMP für Bilder, Audacity für Ton, Windows-Explorer für Dateien und Eigenschaften, optional 7-Zip für Archive.')]
       if (!Object.hasOwn(tools, arg)) return [warn('Werkzeug unbekannt. Gebt tools ein.')]
       return [...(arg === 'jimpl' ? [warn(uploadWarning)] : []), action('tool', tools[arg][1])]
     case 'log': case 'bericht':
@@ -236,16 +235,16 @@ export function run(g, input) {
         return advance(g)
       }
       return [info(g.seen.includes('tilt') ? 'Nachtrag abgeschlossen. Mit status nachlesen.' :
-        'Nachtrag läuft · ' + nextCommands(g).join('    oder    '))]
+        'Nachtrag läuft - ' + nextCommands(g).join('    oder    '))]
     default: return [action(cmd)]
   }
 }
 
 export function logbook(g) {
-  const lines = ['LUMA · Ermittlungslogbuch']
-  if (g.team.trim()) lines.push('Team · ' + g.team)
+  const lines = ['LUMA - Ermittlungslogbuch']
+  if (g.team.trim()) lines.push('Team - ' + g.team)
   for (const id of unlocked(g)) {
-    lines.push('', id ? clue(g,id) : 'Probe', names(id))
+    lines.push('', id ? clue(g,id) : 'Tutorial', names(id))
     fields.forEach((field, i) => {
       const note = g.notes[id]?.[i]
       if (note?.trim()) lines.push(field, note)

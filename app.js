@@ -14,7 +14,7 @@ let save = initial()
 let incompatible = false
 let memoryOnly = false
 let game = null
-let probeSettings
+let tutorialSettings
 let reading = -1
 let confirming = false
 let session = []
@@ -25,8 +25,9 @@ let prologueScroll = 0
 let lastOutput
 let archiveStart = performance.now()
 const home = () => !game
-const probe = () => game?.dir === 0
-const settings = () => probe() ? probeSettings : save
+const tutorial = () => game?.dir === 0
+const escapeAction = () => tutorial() ? 'Tutorial beenden' : 'Zum Terminal'
+const settings = () => tutorial() ? tutorialSettings : save
 const effects = () => settings().effects && !effectPreference.matches
 const inScene = () => !!game && !!pending(game)
 
@@ -50,7 +51,7 @@ function restore() {
   storageNotice()
 }
 function persist() {
-  if (incompatible || memoryOnly || probe()) return
+  if (incompatible || memoryOnly || tutorial()) return
   try { localStorage.setItem(key, JSON.stringify(save)) }
   catch {
     memoryOnly = true
@@ -106,7 +107,7 @@ function section(title, symbol, rows, keys = false) {
 function sidebar() {
   side.replaceChildren()
   if (home()) {
-    const menu = [['prolog','Geschichte lesen'],['probe','Terminal ausprobieren'],['start',save.game ? 'Einsatz fortsetzen' : 'Ermittlung starten']]
+    const menu = [['prolog','Geschichte lesen'],['tutorial','Terminal ausprobieren'],['start',save.game ? 'Einsatz fortsetzen' : 'Ermittlung starten']]
     if (save.game) menu.unshift(['weiter','Spielstand laden'])
     if (save.game || incompatible) menu.push(['reset','Spielstand löschen'])
     section('Befehle','console',menu)
@@ -118,7 +119,7 @@ function sidebar() {
   const notes = game.notes[id]
   const solved = game.solved.includes(id)
   const done = complete(game)
-  const heading = id ? 'Spur ' + number(id) + '   /   ' + stateLabel(game,id) : 'Probe   /   Übungsordner'
+  const heading = id ? 'Spur ' + number(id) + '   /   ' + stateLabel(game,id) : 'Tutorial'
   const detail = section(heading,'folder')
   detail.className = 'task'
   detail.append(el('h3','',archive[id].title))
@@ -127,13 +128,9 @@ function sidebar() {
     if (id) detail.append(el('code','format','solve ' + tasks[id][1]))
   }
   if (editing) {
-    const shortcuts = [['Enter','Neue Zeile im Text'],['Esc','Zum Terminal']]
-    if (editing === 'log') shortcuts.unshift(['Tab','Nächstes Feld'],['⇧ Tab','Vorheriges Feld'])
+    const shortcuts = [['Tab','Weiter'],['⇧ Tab','Zurück'],['Enter','Neue Zeile im Text'],['Esc',escapeAction()]]
     section('Schreiben','keyboard',shortcuts,true)
-    side.append(el('p','local',probe() ? 'Die Probe verändert euren Fall nicht.' : memoryOnly ?
-      'Nur bis zum Neuladen verfügbar. Mit export sichert ihr eine Textkopie.' :
-      'Freiwillig · Wird laufend lokal gespeichert. Mit export sichert ihr eine Textkopie.'))
-    if (editing === 'log' && !probe()) section('Nele Vogt','book').append(el('p','logTip',logTip))
+    if (editing === 'log' && !tutorial()) section('Nele Vogt','book').append(el('p','logTip',logTip))
     return
   }
   if (inScene()) {
@@ -142,7 +139,7 @@ function sidebar() {
   }
   const todo = open(game)
   if (id && (solved || todo.length > 1 || !todo.includes(id))) {
-    const rows = todo.map(n=>['cd ' + archive[n].folder,'Spur ' + number(n) + (id === n ? ' · hier' : '')])
+    const rows = todo.map(n=>['cd ' + archive[n].folder,'Spur ' + number(n) + (id === n ? ' - hier' : '')])
     if (rows.length) section(rows.length === 2 ? 'Offene Spuren' : 'Offene Spur',null,rows)
   }
   if (done && (!game.extra || game.seen.includes('tilt') || id === 7)) {
@@ -160,7 +157,7 @@ function sidebar() {
     })
   }
   const commands = [['log','Logbuch öffnen'],['tools','Werkzeuge'],['help','Alle Befehle']]
-  if (probe()) commands.unshift(['Esc','Probe verlassen'])
+  if (tutorial()) commands.unshift(['Esc',escapeAction()])
   else if (solved) commands.unshift(['status','Fall nachlesen'])
   section('Befehle','console',commands)
 }
@@ -191,7 +188,7 @@ function refresh() {
   picture()
   sidebar()
   side.scrollTop = 0
-  $('heading').textContent = home() ? 'Digitale Spurensicherung' : probe() ? 'Archiv   /   Probe' : 'Archiv   /   Frühschicht'
+  $('heading').textContent = home() ? 'Digitale Spurensicherung' : tutorial() ? 'Archiv   /   Tutorial' : 'Archiv   /   Frühschicht'
   $('position').textContent = home() ? '' : path(game.dir)
   $('prompt').textContent = confirming ? 'Bestätigung  ›' : 'archiv@falkenbrueck:' + (game ? path(game.dir) : '~') + '$'
   $('welcome').hidden = !home()
@@ -214,7 +211,7 @@ function system(message, type = 'info') {
 }
 function print({type,text,label}) {
   const line = el('div','message '+type)
-  const names = {nele:'Nele Vogt',manual:'Handbuch · Spurensicherung'}
+  const names = {nele:'Nele Vogt',manual:'Handbuch - Spurensicherung'}
   if (type === 'warn' || type === 'info') {
     // Die Stationsuhr läuft ab Neles Eingang um 08:33, ohne Zeitlimit.
     const time = new Date(30_780_000 + performance.now() - archiveStart).toISOString().slice(11,19)
@@ -224,10 +221,10 @@ function print({type,text,label}) {
     line.append(el('span','tag',text.slice(0,split)))
     text = text.slice(split)
   } else if (label || Object.hasOwn(names,type)) {
-    const name = type === 'nele' && label ? 'Nele Vogt · ' + label : label || names[type]
+    const name = type === 'nele' && label ? 'Nele Vogt - ' + label : label || names[type]
     line.append(el('div','tag',name))
   }
-  line.append(document.createTextNode(text))
+  line.append(document.createTextNode(type === 'data' ? text.replaceAll('•', '-') : text))
   history.append(line)
 }
 function scrollHints() {
@@ -258,18 +255,19 @@ function changeMode(next) {
   game = next
   archiveStart = performance.now() - (game?.elapsed || 0)
   history.replaceChildren()
+  $('editor').replaceChildren()
   session = []
   cursor = 0
   draft = input.value = ''
-  if (probe()) {
-    probeSettings = {...save}
-    system('Probe · Nur eine Übung. Esc führt zurück zum Start.\nls    cat probe.txt    get probe.txt    help')
+  if (tutorial()) {
+    tutorialSettings = {picture:save.picture, effects:save.effects}
+    system('Tutorial - Esc beendet das Tutorial.\n\nls                  Dateien auflisten\ncat tutorial.txt    Datei lesen\nget tutorial.txt    Kopie herunterladen\nhelp                Alle Befehle')
   } else if (game) {
-    if (!game.seen.length) system('Sicherung der Frühschicht geöffnet · schreibgeschützt\n\nls                 Dateien auflisten\ncat auftrag.txt    Neles Auftrag lesen\nhelp               Befehle nachschlagen')
+    if (!game.seen.length) system('Sicherung der Frühschicht geöffnet - schreibgeschützt\n\nls                 Dateien auflisten\ncat auftrag.txt    Neles Auftrag lesen\nhelp               Befehle nachschlagen')
     else {
-      system('Spielstand geladen · Mit status könnt ihr eure Funde nachlesen.')
+      system('Spielstand geladen.')
       print(scenes[game.seen.at(-1)])
-      if (!inScene() && open(game).length) system('Offen · ' + open(game).map(n=>'cd '+archive[n].folder).join('    '))
+      if (!inScene() && open(game).length) system('Offen - ' + open(game).map(n=>'cd '+archive[n].folder).join('    '))
     }
   }
   refresh()
@@ -300,13 +298,23 @@ function prolog(index) {
 function edit() {
   const container = $('editor')
   const id = game.dir
-  container.replaceChildren()
+  const heading = el('div','editor-heading')
+  const title = game.editor === 'bericht' ? 'Bens Notizzettel' : 'Logbuch - ' + (id ? 'Spur '+number(id) : 'Tutorial')
+  const button = el('button','export','Logbuch exportieren')
+  button.type = 'button'
+  button.prepend(icon('download'))
+  const receipt = el('span','receipt')
+  receipt.setAttribute('role','status')
+  button.addEventListener('click',()=>exportLog(receipt))
+  heading.append(el('h2','',title),button)
+  container.replaceChildren(heading)
   function field(name,value,update,single = false) {
     const label = el('label','',name)
     const control = el(single ? 'input' : 'textarea')
     control.autocomplete = 'off'
     control.value = value || ''
     control.addEventListener('input',()=>{
+      receipt.textContent = ''
       update(control.value)
       persist()
     })
@@ -314,17 +322,19 @@ function edit() {
     container.append(label)
   }
   if (game.editor === 'bericht') {
-    container.append(el('h2','','Bens Notizzettel'),el('p','',bensNote))
-    field('Radiobericht · freiwillig',game.report,value=>game.report=value)
+    container.append(el('p','',bensNote))
+    field('Radiobericht',game.report,value=>game.report=value)
   } else {
-    container.append(el('h2','','Logbuch · ' + (id ? 'Spur '+number(id) : 'Probe')),el('p','files',names(id)))
-    field('Teamkürzel · freiwillig',game.team,value=>game.team=value,true)
+    container.append(el('p','files',names(id)))
+    field('Teamkürzel',game.team,value=>game.team=value,true)
     fields.forEach((name,i)=>field(name,game.notes[id]?.[i],value=>{
       game.notes[id] ??= ['','','']
       game.notes[id][i] = value
     }))
   }
-  container.append(el('p','closing','Esc · Zurück zum Terminal'))
+  const footer = el('p','closing','Esc - ' + escapeAction())
+  footer.append(receipt)
+  container.append(footer)
   container.scrollTop = 0
   container.querySelector('input,textarea').focus({preventScroll:true})
 }
@@ -333,8 +343,27 @@ function saveAs(blob,name) {
   const a = el('a')
   a.href = URL.createObjectURL(blob)
   a.download = name
-  a.click()
-  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+  document.body.append(a)
+  try { a.click() }
+  finally {
+    a.remove()
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+  }
+}
+function exportLog(receipt) {
+  const name = 'LUMA-Logbuch.txt'
+  let message = 'Download angefordert - ' + name
+  let type = 'info'
+  try {
+    saveAs(new Blob([logbook(game)],{type:'text/plain;charset=utf-8'}),name)
+  } catch {
+    message = 'Export fehlgeschlagen. Prüft die Download-Einstellungen des Browsers.'
+    type = 'warn'
+  }
+  if (receipt) {
+    receipt.textContent = message
+    receipt.classList.toggle('warn',type === 'warn')
+  } else system(message,type)
 }
 async function download(file) {
   const started = generation
@@ -344,7 +373,7 @@ async function download(file) {
     if (started !== generation) return
     if (!response.ok || bytes.byteLength !== file.bytes) throw Error()
     saveAs(new Blob([bytes],{type:'application/octet-stream'}),file.name)
-    system('Kopie angefordert · ' + file.name + ' · Erneut mit get ' + file.name)
+    system('Kopie angefordert - ' + file.name)
   } catch {
     if (started !== generation) return
     system('Download fehlgeschlagen. Noch einmal mit get ' + file.name, 'warn')
@@ -356,7 +385,7 @@ function act(event) {
   switch (action) {
     case 'clear': history.replaceChildren(); break
     case 'prolog': prolog(0); break
-    case 'probe': changeMode(newGame(0)); break
+    case 'tutorial': changeMode(newGame(0)); break
     case 'start': case 'weiter':
       if (incompatible) return system('Speicherformat unbekannt. Mit reset könnt ihr neu anfangen.','warn')
       save.game ??= newGame()
@@ -369,19 +398,16 @@ function act(event) {
       break
     case 'tool': {
       const tab = window.open('about:blank','_blank')
-      if (!tab) system('Tab blockiert. Adresse zum Kopieren · ' + value,'warn')
-      else { tab.opener = null; tab.location.replace(value); system('Werkzeug geöffnet · ' + value) }
+      if (!tab) system('Tab blockiert. Adresse zum Kopieren - ' + value,'warn')
+      else { tab.opener = null; tab.location.replace(value); system('Werkzeug geöffnet - ' + value) }
       break
     }
     case 'download': download(value); break
-    case 'export':
-      saveAs(new Blob([logbook(game)],{type:'text/plain;charset=utf-8'}),'LUMA-Logbuch.txt')
-      system('Export angefordert · LUMA-Logbuch.txt')
-      break
+    case 'export': exportLog(); break
     case 'bild': case 'effekte': {
       const prop = action === 'bild' ? 'picture' : 'effects'
       settings()[prop] = !settings()[prop]
-      if (!probe()) persist()
+      if (!tutorial()) persist()
       system(prop === 'picture' ? (settings().picture ? 'Panorama sichtbar.' : 'Panorama eingeklappt. Mit bild wieder öffnen.') :
         (effects() ? 'Effekte aktiv.' : effectPreference.matches ? 'Reduzierte Bewegung ist im System aktiv.' : 'Effekte aus.'))
       break
@@ -391,7 +417,7 @@ function act(event) {
   }
 }
 function homeCommands() {
-  return ['prolog','probe','start',...(save.game ? ['weiter'] : []),
+  return ['prolog','tutorial','start',...(save.game ? ['weiter'] : []),
     ...(save.game || incompatible ? ['reset'] : []),'bild','effekte','help','clear']
 }
 function menu(text) {
@@ -412,7 +438,7 @@ function submit(raw) {
       if (!raw.trim()) return
       session.push(raw)
       cursor = session.length
-      if (normalize(raw) !== 'prolog' || probe()) {
+      if (normalize(raw) !== 'prolog' || tutorial()) {
         const line = el('div','echo')
         line.append(el('span','',$('prompt').textContent + ' '),document.createTextNode(raw))
         history.append(line)
@@ -421,7 +447,7 @@ function submit(raw) {
     const result = home() ? menu(raw) : run(game,raw)
     result.forEach(act)
     if (current !== game || reading >= 0) return
-    if (game && !probe()) {
+    if (game && !tutorial()) {
       game.elapsed = Math.round(performance.now()-archiveStart)
       persist()
     }
@@ -454,6 +480,10 @@ function completeInput(e) {
 document.addEventListener('keydown',e=>{
   if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return
   const k = e.key
+  if (k === 'Escape' && tutorial()) {
+    e.preventDefault()
+    return changeMode(null)
+  }
   if (reading >= 0) {
     if (['Escape','Enter','ArrowLeft'].includes(k)) {
       e.preventDefault()
@@ -471,7 +501,7 @@ document.addEventListener('keydown',e=>{
       focus()
       $('notes')?.scrollIntoView({block:'nearest'})
     } else if (k === 'Tab' && $('editor').contains(e.target)) {
-      const controls = [...$('editor').querySelectorAll('input, textarea')]
+      const controls = [...$('editor').querySelectorAll('button, input, textarea')]
       e.preventDefault()
       controls[(controls.indexOf(e.target)+(e.shiftKey ? -1 : 1)+controls.length)%controls.length].focus()
     }
@@ -481,7 +511,6 @@ document.addEventListener('keydown',e=>{
     e.preventDefault()
     if (confirming) return submit('')
     if (e.target !== input) return focus()
-    if (probe()) return changeMode(null)
     input.value = ''
     return
   }

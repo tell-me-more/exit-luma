@@ -96,7 +96,7 @@ kbd {font: .84rem/1.3 var(--mono); color:var(--white);background:#21363f; border
 #side .keys {row-gap:.54rem}
 .task h3 {font-size:clamp(1.4rem,2.1vw,1.88rem);font-weight:630;line-height:1.22;letter-spacing:-.025em;margin:.92rem 0 .65rem}
 .format {display:block;margin-top:.55rem;color:var(--mint);line-height:1.65}
-.noteTitle,.local {display:block;margin-top:.84rem;font-size:.92rem;color:var(--muted)}
+.noteTitle {display:block;margin-top:.84rem;font-size:.92rem;color:var(--muted)}
 .note {white-space:pre-wrap}
 .logTip {border-left:2px solid var(--mint);padding-left:1rem;margin-top:.85rem}
 #commandLine {flex:none;padding:1.05rem 0 1.48rem;border-top:1px solid var(--rule)}
@@ -166,6 +166,17 @@ h1 em {letter-spacing:.005em}
 .editing #scroll,.editing #consoleHead {display:none}
 .editing #panorama {height:0;border:0}
 #editor {padding:1.45rem .5rem 1rem 0;white-space:pre-line}
+.editor-heading,.closing {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.editor-heading {margin-bottom:.55rem}
+.export {
+  display:inline-flex;align-items:center;gap:.52rem;padding:.52rem .88rem;
+  background:var(--mint);color:var(--night);border:none;border-radius:4px;
+  font:inherit;font-weight:650;font-size:.94rem;cursor:pointer
+}
+.export:hover {background:#a4f5dc}
+.export:focus-visible {outline:2px solid var(--night);outline-offset:-4px}
+.receipt {color:var(--mint);font-size:.88rem}
+.receipt.warn {color:var(--amber)}
 #editor .files {color:var(--muted);margin:.35rem 0}
 #editor label {display:block;color:var(--mint);margin-top:.7rem;font-size:.94rem}
 #editor input,textarea {
